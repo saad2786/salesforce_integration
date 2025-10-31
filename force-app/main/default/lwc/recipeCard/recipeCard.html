@@ -1,0 +1,36 @@
+<template>
+    <div class="recipe">
+        <div class="imageContainer">
+            <img src={recipe.image} alt="Recipe Image" />
+        </div>
+        <div class="vegOrNoVeg" if:true={recipe.isFetchedDetails}>
+            <div if:true={recipe.isVeg} class="veg">
+                <span></span>
+            </div>
+            <div if:false={recipe.isVeg} class="nonVeg">
+                <span></span>
+            </div>
+        </div>
+        <div class="details">
+            <p class="recipeTitle" title={recipe.title}>{recipe.title}</p>
+            <div if:true={recipe.isOpen} class="recipeDetail">
+                <p>
+                    <template for:each={recipe.ingredients} for:item="ingredient">
+                        <lightning-badge key={ingredient.id} label={ingredient.name}
+                            class="slds-badge_lightest"></lightning-badge>
+                    </template>
+                </p>
+                <p class="slds-text-color_weak slds-text-heading_small time">Preparation Time: {recipe.timeToPrepare}
+                    mins
+                </p>
+                <p class="summary">
+                    <lightning-formatted-rich-text value={getSummary}></lightning-formatted-rich-text><span
+                        onclick={handleShowMore}
+                        style="cursor: pointer; text-decoration:underline; color:blue;">{getShowMoreText}</span>
+                </p>
+            </div>
+            <lightning-button if:false={recipe.isOpen} variant="brand" label="Get Recipe" title="Get Recipe"
+                onclick={handleGetRecipe}></lightning-button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Leave Requests">
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th scope="col">
+                        <div class="slds-truncate" title="Start Date">Start Date</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="End Date">End Date</div>
+                    </th>
+
+                    <th scope="col">
+                        <div class="slds-truncate" title="Type">Type</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="Reason">Reason</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="Status">Status</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={data} for:item="row">
+                    <tr key={row.Id}>
+                        <td>
+                            <div class="slds-truncate" title={row.Start_Date__c}>{row.Start_Date__c}</div>
+                        </td>
+                        <td>
+                            <div class="slds-truncate" title={row.End_Date__c}>{row.End_Date__c}</div>
+                        </td>
+                        <td>
+                            <div class="slds-truncate" title={row.Type__c}>{row.Type__c}</div>
+                        </td>
+                        <td>
+                            <div class="slds-truncate" title={row.Reason__c}>{row.Reason__c}</div>
+                        </td>
+                        <td>
+                            <div class="slds-truncate" title={row.Status__c}>
+                                <lightning-badge label={row.Status__c} class={row.Status__c}
+                                    icon-alternative-text="The alternative text which is displayed as tooltip text."></lightning-badge>
+                            </div>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </lightning-card>
+</template>

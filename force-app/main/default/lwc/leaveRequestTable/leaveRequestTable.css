@@ -1,0 +1,11 @@
+.Pending{
+  color: black;
+}
+.Approved{
+   background: #a7e399da;
+   color: black;
+}
+.Rejected{
+    background: #b9375eba;
+    color: aliceblue;
+}

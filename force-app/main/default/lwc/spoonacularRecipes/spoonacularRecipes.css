@@ -1,0 +1,37 @@
+lightning-card{
+  box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+  background: #f8fafc;
+  width: 100%;
+}
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  padding: 32px;
+  border-radius: 16px;
+}
+.inputContainer{
+  flex:10;
+}
+.inputContainer lightning-input{
+  margin-bottom: 10px;
+}
+lightning-button{
+  flex:1;
+}
+
+.recipeContainer{
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 60px;
+  margin: auto;
+  padding: 20px 20px 20px 200px;
+  border-radius: 16px;
+}
+c-recipe-card{
+  width: 100%;
+}

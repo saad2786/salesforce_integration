@@ -1,0 +1,29 @@
+<template>
+  <lightning-card icon-name="standard:food" variant="base">
+    <div slot="title">
+      Search Recipes
+    </div>
+
+    <div class="container">
+      <div class="inputContainer">
+        <lightning-input type="text" label="Enter Recipe Ingredients" onchange={handleIngredient}
+          onkeypress={handleAddIngredient} value={ingredient}></lightning-input>
+        <template if:true={ingredients.length} for:each={ingredients} for:item="ingredient">
+          <lightning-badge key={ingredient} class="slds-p-vertical_x-small" label={ingredient}
+            icon-name="utility:delete" icon-position="end" onclick={handleRemoveIngredient}>
+
+          </lightning-badge>
+        </template>
+      </div>
+      <lightning-button variant="brand" label="Get Recipe" onclick={handleGetRecipeByIngredients}></lightning-button>
+      <lightning-button variant="neutral" label="Get All Recipes" onclick={handleGetAllRecipes}></lightning-button>
+
+    </div>
+    <div class="recipeContainer">
+      <template if:true={recipes.length} for:each={recipes} for:item="recipe">
+        <c-recipe-card key={recipe.id} recipe={recipe} onfetch={handleGetRecipe}></c-recipe-card>
+      </template>
+    </div>
+
+  </lightning-card>
+</template>

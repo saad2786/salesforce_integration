@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Leave Request" icon-name="custom:custom63">
+        <div class="form-container">
+        
+            <lightning-input type="date" label="Start Date" value={startDate} name="startDate" onchange={handleChange}></lightning-input>
+            <lightning-input type="date" label="End Date" value={endDate} name="endDate" onchange={handleChange}></lightning-input>
+            <lightning-combobox
+                name="leaveType"
+                label="Leave Type"
+                value={leaveType}
+                placeholder="Select Leave Type"
+                options={leaveTypeOptions}
+                onchange={handleChange}>
+            </lightning-combobox>
+            <lightning-textarea label="Reason" value={reason} name="reason" onchange={handleChange}></lightning-textarea>
+            <div class="btn-row">
+                <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>
